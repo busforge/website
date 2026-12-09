@@ -53,7 +53,7 @@
   <main>
     <section class="wrap hero">
       <div>
-        <p class="eyebrow">Public alpha · Self-hosted · AGPL-3.0</p>
+        <p class="eyebrow">Public alpha · Self-hosted · AGPL-3.0-or-later</p>
         <h1>Commission KNX from a browser.</h1>
         <p class="lead">Busforge imports your ETS project, shows the bus live and programs real KNX devices, then reads each device back to check it holds what was written. Self-hosted in one Docker container, on Linux or a Mac.</p>
         <div class="cta">
@@ -136,7 +136,7 @@ bun run tools/demo-project.ts http://127.0.0.1:3000</code></pre>
         <dl class="facts">
           <div>
             <dt>What a read-back proves</dt>
-            <dd>That the device holds Busforge's bytes. A field the device does not give back and a restart it does not confirm are named in the result, not counted as read back. Whether they are the bytes ETS would write is a separate check, made against ETS captures product by product and shown in the <a href="https://github.com/busforge/busforge/blob/main/docs/compatibility.md">compatibility list</a>.</dd>
+            <dd>That the device holds Busforge's bytes. A field the device does not give back and a restart it does not confirm are named in the result, not counted as read back. Whether they are the bytes ETS would write is a separate check, made against ETS captures product by product and shown in the <a href="https://github.com/busforge/busforge/blob/main/docs/compatibility.md">compatibility list</a>. Separately, a <a href="https://github.com/busforge/busforge/blob/main/docs/status.md#catalogue-reference-into-a-simulator">catalogue sweep against ETS 6.4.1</a> into a simulated device spans 528 applications from 138 manufacturers: 237 downloads match ETS on every compared write, load control and restart, 200 of 200 compared ETS download records are byte-identical, and the rest are coded or simulator refusals (plus two deliberate own-unit differences with identical final memory), with zero unexplained differences (simulator reference only, not hardware proof).</dd>
           </div>
           <div>
             <dt>Drift before you write</dt>
@@ -384,7 +384,7 @@ bun run tools/demo-project.ts http://127.0.0.1:3000</code></pre>
         <h2 id="does-h">What it does</h2>
         <p class="intro">An open alternative to ETS, without Windows. Programming writes bytes into a device in a real building, so Busforge refuses what it cannot do with a coded error rather than guessing.</p>
         <dl class="features">
-          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>Import</dt><dd>ETS 5 and 6 projects, password-protected ones too, and manufacturer product databases.</dd></div>
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>Import</dt><dd>ETS 4, 5 and 6 projects, password-protected ones too, and manufacturer product databases.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Watch</dt><dd>A live bus monitor with decoded values and group-address names, Data Secure telegrams included.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>Configure</dt><dd>The device's own parameter pages: conditions, channels, modules, translations.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Program</dt><dd>Parameters, group addresses and full downloads, over KNXnet/IP or USB.</dd></div>
@@ -519,7 +519,7 @@ bun run tools/demo-project.ts http://127.0.0.1:3000</code></pre>
       document.documentElement.classList.add("locked");
     });
     box.querySelector(".close").addEventListener("click", () => box.close());
-    size.addEventListener("click", () => setActual(!box.classList.contains("actual")));
+    size.addEventListener("click", () => { if (zoomable) setActual(!box.classList.contains("actual")); });
     // The image fills the dialog's centre; a press and release outside it land on the dialog, i.e. the backdrop.
     let pressedOutside = false;
     box.addEventListener("pointerdown", (e) => { pressedOutside = e.target === box; });
